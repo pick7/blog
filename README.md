@@ -1,37 +1,40 @@
-## Welcome to GitHub Pages
+# Pick7's Notes
 
-You can use the [editor on GitHub](https://github.com/pick7/blog.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+基于 Jekyll 的全静态 Markdown 笔记项目，通过 GitHub Pages 自动部署。
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## 项目结构
 
-### Markdown
-
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
-
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```
+├── _config.yml          # Jekyll 配置
+├── _layouts/            # 页面布局模板
+│   ├── default.html     # 基础布局
+│   └── note.html        # 笔记页布局
+├── _notes/              # 笔记集合（Markdown）
+├── assets/css/          # 样式文件
+├── index.md             # 首页
+└── README.md
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+## 添加新笔记
 
-### Jekyll Themes
+在 `_notes/` 目录下创建 `.md` 文件，包含以下 front matter：
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/pick7/blog.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+```yaml
+---
+title: "笔记标题"
+date: 2026-03-06
+tags: [标签1, 标签2]
+source: "https://原文链接（可选）"
+---
 
-### Support or Contact
+正文内容...
+```
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+## 本地预览
+
+```bash
+gem install jekyll bundler
+jekyll serve
+```
+
+访问 `http://localhost:4000` 查看效果。
