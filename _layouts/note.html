@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<div class="container">
+  <article>
+    <header class="note-header">
+      <h1>{{ page.title }}</h1>
+      <div class="meta">
+        <span>{{ page.date | date: "%Y-%m-%d" }}</span>
+        {% if page.source %} · <a href="{{ page.source }}" target="_blank" rel="noopener">原文链接</a>{% endif %}
+      </div>
+      {% if page.tags %}
+      <div class="note-tags" style="margin-top: 0.6rem;">
+        {% for tag in page.tags %}
+        <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="note-content">
+      {{ content }}
+    </div>
+
+    <a href="{{ '/' | relative_url }}" class="back-link">&larr; 返回笔记列表</a>
+  </article>
+</div>
